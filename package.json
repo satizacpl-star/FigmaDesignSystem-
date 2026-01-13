@@ -1,0 +1,29 @@
+{
+  "name": "design-system-figma-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:ui": "vite --config vite.config.ts",
+    "build:ui": "vite build --config vite.config.ts",
+    "build:plugin": "esbuild src/plugin/main.ts --bundle --platform=node --format=iife --target=es2020 --outfile=dist/code.js",
+    "build": "node scripts/clean.mjs && npm run build:ui && npm run build:plugin && node scripts/copy-manifest.mjs",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier . --write"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.0.0"
+  }
+}
